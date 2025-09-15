@@ -1,0 +1,83 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS Dhoni - Profile Page</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        body {
+            background: linear-gradient(120deg, #c492e5, #6c9fe5);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        h2 {
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(90deg, #000000, #2a2a2a);
+            opacity: 80%; 
+            padding: 20px 0 15px 0;
+            border-radius: 0 0 30px 30px;
+            letter-spacing: 2px;
+            font-size: 2.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 1);
+        }
+        #fdiv {
+            max-width: 900px;
+            margin: 40px auto;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+            background: rgba(31, 30, 30, 0.95);
+            opacity: 85%;
+        }
+        #fdiv > div:first-child {
+            flex: 1 1 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 320px;
+            border-radius:100px;
+        }
+        #fdiv > div:not(:first-child) {
+            flex: 2 1 400px;
+            padding: 30px 30px 20px 30px;
+        }
+        @media (max-width: 900px) {
+            #fdiv { flex-direction: column; }
+            #fdiv > div:not(:first-child) { padding: 20px; }
+        }
+    </style>
+<style id="highlight-mengshou-style">
+    .highlight-mengshou-wrap {
+        background: #ff9;
+        cursor: pointer;
+    }
+    .highlight-mengshou-wrap.active {
+        background: #ffb;
+    }
+</style></head>
+
+<body>
+    <h2>MS DHONI - PROFILE</h2>
+    <div id="fdiv">
+        <div>
+            <img src="ronaldo.jpeg" id="head1" alt="MS Dhoni">
+        </div>
+        <div id="main">
+            <div id="intro">
+                NAME: <b>MS DHONI</b> <br>
+                AGE: 44<br>
+                OCCUPATION: CRICKETER <br>
+                TEAM: CHENNAI SUPER KINGS (CSK), INDIA (Retired Captain)<br>
+            </div>
+            <div id="about">
+                <p> <b style="color:black; text-decoration: underline;">About Me :</b><br>
+                    I am Mahendra Singh Dhoni, a passionate cricketer known for my calm demeanor and sharp leadership on and off the field. My journey from Ranchi to leading India to World Cup glory has been defined by hard work, resilience, and a love for the game. As a wicketkeeper-batsman, I have always believed in leading by example, staying composed under pressure, and inspiring my teammates to give their best.<br>
+                    <br><b style="color:black; text-decoration: underline;">Career Objective:</b> <br>
+                    To continue contributing to the sport of cricket by nurturing young talent, promoting sportsmanship, and upholding the values of integrity and dedication. My aim is to inspire the next generation of athletes to dream big, work hard, and play with heart.<br>
+                </p>
+            </div>
+        </div>
+    </div>

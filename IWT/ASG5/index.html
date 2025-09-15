@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Elements</title>
+    <style>
+      /* Apple Hello Font */
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap");
+      
+      body {
+        background: linear-gradient(
+          135deg,
+          #f8fafc 0%,
+          #e2e8f0 25%,
+          #cbd5e1 50%,
+          #94a3b8 75%,
+          #64748b 100%
+        );
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+        color: #1e293b;
+      }
+
+      .hello-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.75);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        animation: fadeOutHello 1.5s forwards;
+      }
+      .hello-text {
+        font-size: 7rem;
+        font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-weight: 600;
+        color: #1d1d1f;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+        opacity: 0;
+        animation: helloAppear 2s forwards;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      @keyframes helloAppear {
+        0% {
+          opacity: 0;
+          transform: scale(0.8) translateY(20px);
+        }
+        50% {
+          opacity: 0.8;
+          transform: scale(1.05) translateY(-5px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      @keyframes fadeOutHello {
+        0% {
+          opacity: 1;
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+
+      .container {
+        margin: 40px auto;
+        padding: 48px;
+        max-width: 1200px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 0 8px 25px rgba(0, 0, 0, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .twitter-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 60px;
+        padding: 48px;
+        background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        margin-bottom: 60px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .animal-img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 3px solid #e2e8f0;
+        background: #fff;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12), 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        cursor: pointer;
+        object-fit: cover;
+      }
+
+      .animal-img:hover {
+        transform: scale(1.1) translateY(-8px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 8px 25px rgba(0, 0, 0, 0.1);
+        border-color: #3b82f6;
+      }
+
+      .traffic-section {
+        margin-top: 60px;
+        position: relative;
+        height: 300px;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .traffic-light {
+        width: 90px;
+        height: 240px;
+        background: linear-gradient(145deg, #374151, #1f2937);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .light {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background-color: #4b5563;
+        box-shadow: 0 0 20px 3px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.1);
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .red {
+        background-color: #ef4444;
+        box-shadow: 0 0 30px 6px rgba(239, 68, 68, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+      }
+      .yellow {
+        background-color: #f59e0b;
+        box-shadow: 0 0 30px 6px rgba(245, 158, 11, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+      }
+      .green {
+        background-color: #10b981;
+        box-shadow: 0 0 30px 6px rgba(16, 185, 129, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+      }
+
+      #car {
+        position: absolute;
+        left: 100px;
+        top: 120px;
+        width: 120px;
+        transition: left 2s ease-in-out;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+      }
+
+      .airplane-section {
+        margin-top: 60px;
+        position: relative;
+        height: 450px;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        overflow: hidden;
+      }
+
+      #airplane {
+        position: absolute;
+        width: 120px;
+        left: 50%;
+        bottom: 0;
+        transform-origin: center;
+        transition: all 0.5s ease-in-out;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+      }
+
+      .section-title {
+        text-align: center;
+        color: #1e293b;
+        margin-bottom: 40px;
+        font-size: 32px;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-weight: 600;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        letter-spacing: -0.01em;
+      }
+      
+      .sound-button {
+        display: block;
+        margin: 40px auto;
+        padding: 16px 32px;
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        letter-spacing: -0.01em;
+      }
+      
+      .sound-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+        background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      }
+      
+      .sound-button:active {
+        transform: translateY(0);
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+      }
+      
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .container {
+          margin: 20px;
+          padding: 24px;
+        }
+        .hello-text {
+          font-size: 4rem;
+        }
+        .section-title {
+          font-size: 24px;
+        }
+        .twitter-bar {
+          gap: 30px;
+          padding: 32px;
+        }
+        .animal-img {
+          width: 80px;
+          height: 80px;
+        }
+        .traffic-section {
+          height: 250px;
+          padding: 24px;
+        }
+        .airplane-section {
+          height: 350px;
+        }
+        .sound-button {
+          padding: 14px 28px;
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hello-animation">
+      <span class="hello-text">Hello</span>
+    </div>
+    <div class="container">
+      <!-- Animal Friends Section -->
+      <h2 class="section-title">🐱 Animal Friends 🐦</h2>
+      <div class="twitter-bar">
+        <img
+          src="https://imgs.search.brave.com/MRD_Xz3k4qmtyI-pRA84I1-GA9iBjbbb2TRi6vVEYWM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTEz/OTA4NjQ0L3Bob3Rv/L3N1cnByaXNlZC1j/YXQuanBnP3M9NjEy/eDYxMiZ3PTAmaz0y/MCZjPXVXRHZ2M3pn/SDI4cVY4NGFEamtk/RmNsbzg2R2d4bmVp/RVdjbFg4WUtFUFE9"
+          alt="Cat"
+          class="animal-img"
+          id="catImg"
+        />
+        <img
+          src="https://imgs.search.brave.com/k4A6rFiHWI34TaOCt-KNu7_TlW2nUQk4WQNkjipfFX0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzEzLzE5LzI3LzEw/LzM2MF9GXzEzMTky/NzEwOTlfZzZWWHFI/dk1vaVE4YmU4dDFK/NTN5RnhzTkRyQ0dt/bVouanBn"
+          alt="Bird"
+          class="animal-img"
+          id="birdImg"
+        />
+      </div>
+
+      <!-- Traffic Light Section -->
+      <h2 class="section-title">🚦 Magic Traffic Light 🚗</h2>
+      <div class="traffic-section">
+        <div class="traffic-light">
+          <div class="light red" id="redLight"></div>
+          <div class="light yellow" id="yellowLight"></div>
+          <div class="light green" id="greenLight"></div>
+        </div>
+        <img
+          src="https://www.freeiconspng.com/thumbs/car-png/car-png-16.png"
+          alt="Car"
+          id="car"
+        />
+      </div>
+
+      <!-- Airplane Section -->
+      <h2 class="section-title">✈️ Flying Adventure 🌈</h2>
+      <div class="airplane-section">
+        <img
+          src="https://www.freepnglogos.com/uploads/plane-png/plane-png-flights-airlines-msp-airport-1.png"
+          alt="Airplane"
+          id="airplane"
+        />
+      </div>
+      
+      <!-- Sound Button -->
+      <button class="sound-button" id="soundButton">🔊 Make Sound</button>
+    </div>
+
+    <audio
+      id="catAudio"
+      src="cat-meowing-401730.mp3"
+    ></audio>
+    <audio
+      id="birdAudio"
+      src="bird-327231.mp3"
+    ></audio>
+    <script>
+      // Hello Animation
+      window.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => {
+          document.querySelector(".hello-animation").style.display = "none";
+        }, 2500);
+      });
+
+      // Animal Audio
+      document.getElementById("catImg").addEventListener("click", function () {
+        document.getElementById("catAudio").play();
+      });
+      document.getElementById("birdImg").addEventListener("click", function () {
+        document.getElementById("birdAudio").play();
+      });
+      
+      // Sound Button
+      document.getElementById("soundButton").addEventListener("click", function () {
+        const catAudio = document.getElementById("catAudio");
+        const birdAudio = document.getElementById("birdAudio");
+        
+        // Play cat audio first
+        catAudio.play();
+        
+        // Play bird audio after a short delay
+        setTimeout(() => {
+          birdAudio.play();
+        }, 500);
+        
+        // Add visual feedback
+        this.style.transform = "scale(0.95)";
+        setTimeout(() => {
+          this.style.transform = "";
+        }, 150);
+      });
+
+      // Traffic Light Control
+      let isGreen = false;
+      const car = document.getElementById("car");
+
+      function toggleTrafficLight() {
+        const redLight = document.getElementById("redLight");
+        const greenLight = document.getElementById("greenLight");
+
+        isGreen = !isGreen;
+        if (isGreen) {
+          redLight.style.backgroundColor = "#666";
+          greenLight.style.backgroundColor = "green";
+          car.style.left = "800px";
+        } else {
+          redLight.style.backgroundColor = "red";
+          greenLight.style.backgroundColor = "#666";
+          car.style.left = "100px";
+        }
+      }
+
+      setInterval(toggleTrafficLight, 5000);
+
+      // Airplane Animation
+      const airplane = document.getElementById("airplane");
+      let angle = 0;
+      let isFlying = false;
+
+      function startPlaneAnimation() {
+        if (!isFlying) {
+          isFlying = true;
+          airplane.style.transition = "bottom 2s ease-out";
+          airplane.style.bottom = "200px";
+
+          setTimeout(() => {
+            airplane.style.transition = "transform 10s linear";
+            rotateplane();
+          }, 2000);
+        }
+      }
+
+      function rotateplane() {
+        const centerX = window.innerWidth / 2;
+        const centerY = 200;
+        const radius = 150;
+
+        setInterval(() => {
+          angle += 2;
+          const x = centerX + radius * Math.cos((angle * Math.PI) / 180) - 50;
+          const y = centerY + radius * Math.sin((angle * Math.PI) / 180);
+
+          airplane.style.transform = `translate(${
+            x - centerX
+          }px, ${-y}px) rotate(${angle}deg)`;
+        }, 50);
+      }
+
+      // Start plane animation after 2 seconds
+      setTimeout(startPlaneAnimation, 2000);
+    </script>
+  </body>
+</html>

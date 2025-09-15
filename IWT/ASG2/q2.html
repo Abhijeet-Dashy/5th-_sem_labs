@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>High School Time Table</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .table {
+        display: table;
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+      .row {
+        display: table-row;
+      }
+      .header-row {
+        background-color: #333;
+        color: white;
+      }
+      .cell {
+        display: table-cell;
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: center;
+      }
+      .row:nth-child(even):not(.header-row) {
+        background-color: #f8f9fa;
+      }
+      .break-cell {
+        background-color: #ffc107;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>My High School Time Table</h2>
+      <div style="width: 116vh">
+        <div class="" style="background-color: #333; color: #ddd">
+          <div
+            class=""
+            style="padding: 30px; text-align: center; font-weight: bold"
+          >
+            Name: Abhijeet Dash | Class: 10th | School: Ravindra Vidya Niketan
+          </div>
+        </div>
+      </div>
+      <div class="table">
+        <div class="row header-row">
+          <div class="cell" style="width: 10vh">Day</div>
+          <div class="cell">Period 1</div>
+          <div class="cell">Period 2</div>
+          <div class="cell">Breakfast</div>
+          <div class="cell">Period 3</div>
+          <div class="cell">Period 4</div>
+        </div>
+        <div class="row">
+          <div class="cell">Monday</div>
+          <div class="cell">Math</div>
+          <div class="cell">English</div>
+          <div class="cell break-cell">Break</div>
+          <div class="cell">Science</div>
+          <div class="cell">History</div>
+        </div>
+        <div class="row">
+          <div class="cell">Tuesday</div>
+          <div class="cell">Physics</div>
+          <div class="cell">Chemistry</div>
+          <div class="cell break-cell">Break</div>
+          <div class="cell">Geography</div>
+          <div class="cell">Computer</div>
+        </div>
+        <div class="row">
+          <div class="cell">Wednesday</div>
+          <div class="cell">Biology</div>
+          <div class="cell">Math</div>
+          <div class="cell break-cell">Break</div>
+          <div class="cell">Physical Education</div>
+          <div class="cell">English</div>
+        </div>
+        <div class="row">
+          <div class="cell">Thursday</div>
+          <div class="cell">History</div>
+          <div class="cell">Art</div>
+          <div class="cell break-cell">Break</div>
+          <div class="cell">Math</div>
+          <div class="cell">Music</div>
+        </div>
+        <div class="row">
+          <div class="cell">Friday</div>
+          <div class="cell">Geography</div>
+          <div class="cell">Computer</div>
+          <div class="cell break-cell">Break</div>
+          <div class="cell">Science</div>
+          <div class="cell">English</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

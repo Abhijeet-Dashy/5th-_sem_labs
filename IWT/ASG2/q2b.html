@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>High School Time Table</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        thead th {
+            background-color: #333;
+            color: white;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .break-cell {
+            background-color: #ffc107;
+            font-weight: bold;
+        }
+        .games {
+            background-color: lightblue;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>My High School Time Table</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="7">Name: Abhijeet Dash | Class: 10th | School: Ravindra Vidya Niketan</th>
+                </tr>
+                <tr>
+                    <th>Day</th>
+                    <th>Period 1</th>
+                    <th>Period 2</th>
+                    <th>Breakfast</th>
+                    <th>Period 3</th>
+                    <th>Period 4</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Monday</td>
+                    <td>Math</td>
+                    <td>English</td>
+                    <td class="break-cell">Break</td>
+                    <td>Science</td>
+                    <td>History</td>
+                </tr>
+                <tr>
+                    <td>Tuesday</td>
+                    <td>Physics</td>
+                    <td>Chemistry</td>
+                    <td class="break-cell">Break</td>
+                    <td>Geography</td>
+                    <td>Computer</td>
+                </tr>
+                <tr>
+                    <td>Wednesday</td>
+                    <td>Biology</td>
+                    <td>Math</td>
+                    <td class="break-cell">Break</td>
+                    <td>Physical Education</td>
+                    <td>English</td>
+                </tr>
+                <tr>
+                    <td>Thursday</td>
+                    <td>History</td>
+                    <td>Art</td>
+                    <td class="break-cell">Break</td>
+                    <td>Math</td>
+                    <td>Music</td>
+                </tr>
+                <tr>
+                    <td>Friday</td>
+                    <td>Geography</td>
+                    <td>Computer</td>
+                    <td class="break-cell">Break</td>
+                    <td>Science</td>
+                    <td>English</td>
+                </tr>
+                <tr>
+                    <td>Saturday</td>
+                    <td class="games" colspan="5">Games</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>India Products by State</title>
+    <style>
+        :root {
+            /* Material 3 expressive tokens (dark) */
+            --md3-primary: #a9c7ff;
+            --md3-on-primary: #001a3a;
+            --md3-surface: #0f1115;
+            --md3-surface-variant: #2b3140;
+            --md3-on-surface: #e7eaf1;
+            --md3-outline: #3c4456;
+
+            /* Mapped legacy vars */
+            --bg: var(--md3-surface);
+            --surface: rgba(255, 255, 255, 0.06);
+            --surface-2: rgba(255, 255, 255, 0.08);
+            --text: var(--md3-on-surface);
+            --muted: #a8b0bf;
+            --accent: var(--md3-primary);
+            --border: var(--md3-outline);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            background: radial-gradient(1200px 800px at 15% 10%, #141a24 0%, transparent 60%),
+                        radial-gradient(1000px 700px at 85% 20%, #0e1623 0%, transparent 55%),
+                        linear-gradient(135deg, #0b0f17 0%, #111827 100%);
+            background-attachment: fixed;
+            color: var(--text);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        /* Page layout */
+        .container {
+            min-height: 100dvh;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas:
+                "header header"
+                "aside main"
+                "footer footer";
+            column-gap: 24px;
+            row-gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 16px 24px;
+        }
+
+        header[role="banner"] {
+            grid-area: header;
+            background: transparent;
+            border-bottom: none;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 16px;
+            background: color-mix(in oklab, var(--md3-surface) 70%, transparent);
+            border: 1px solid color-mix(in oklab, var(--md3-outline) 60%, transparent);
+            -webkit-backdrop-filter: blur(14px) saturate(130%);
+            backdrop-filter: blur(14px) saturate(130%);
+            border-radius: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .brand .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        nav[aria-label="Product categories"] {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            border: 1px solid color-mix(in oklab, var(--md3-outline) 60%, transparent);
+            background: color-mix(in oklab, var(--md3-surface) 65%, transparent);
+            color: var(--text);
+            padding: 6px 10px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 14px;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 2px 6px rgba(0,0,0,.24);
+        }
+
+        .chip[aria-current="page"] {
+            background: color-mix(in oklab, var(--md3-primary) 18%, transparent);
+            border-color: color-mix(in oklab, var(--md3-primary) 40%, var(--md3-outline));
+        }
+        .chip:focus-visible { outline: 3px solid color-mix(in oklab, var(--md3-primary) 60%, transparent); outline-offset: 2px; }
+
+        aside[aria-label="States"] {
+            grid-area: aside;
+            padding: 12px;
+            border-right: none;
+            position: sticky;
+            top: 24px;
+            align-self: start;
+            background: color-mix(in oklab, var(--md3-surface) 70%, transparent);
+            border: 1px solid color-mix(in oklab, var(--md3-outline) 60%, transparent);
+            -webkit-backdrop-filter: blur(12px) saturate(130%);
+            backdrop-filter: blur(12px) saturate(130%);
+            border-radius: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25);
+        }
+
+        .state-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .state-btn {
+            width: 100%;
+            text-align: left;
+            padding: 8px 10px;
+            border-radius: 16px;
+            border: 1px solid color-mix(in oklab, var(--md3-outline) 60%, transparent);
+            background: color-mix(in oklab, var(--md3-surface) 65%, transparent);
+            color: var(--text);
+            cursor: pointer;
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 2px 6px rgba(0,0,0,.24);
+        }
+
+        .state-btn[aria-current="true"] {
+            border-color: var(--accent);
+            padding: 20px   ;
+        }
+
+        main {
+            grid-area: main;
+            padding: 0;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 8px 0 16px;
+        }
+
+        .toolbar .summary {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 8px;
+            border: 1px solid color-mix(in oklab, var(--md3-outline) 60%, transparent);
+            background: color-mix(in oklab, var(--md3-surface) 65%, transparent);
+            border-radius: 20px;
+            padding: 12px;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 3px rgba(0,0,0,.35), 0 8px 12px rgba(0,0,0,.22);
+        }
+
+        .card:hover {
+            background: #232835;
+            scale: 1.03;
+            transition: all 0.5s;
+        }
+
+        .chip:hover {
+            background-color: #0a0b0c;
+            scale: 1.03;
+            transition: all 0.5s;
+            border-color: #3aa8ff;
+        }
+
+        .state-btn:hover {
+            background-color: #0a0b0c;
+            scale: 1.03;
+            transition: all 0.5s;
+            border-color: #3aa8ff;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            font-size: 11px;
+            padding: 3px 6px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in oklab, var(--md3-outline) 60%, transparent);
+            color: var(--muted);
+            background: color-mix(in oklab, var(--md3-surface-variant) 45%, transparent);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            grid-area: footer;
+            padding: 14px 16px;
+            color: var(--muted);
+            border-top: none;
+            background: transparent;
+        }
+        .card-img {
+            border-radius: 20px;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "header"
+                    "aside"
+                    "main"
+                    "footer";
+                max-width: 720px;
+            }
+            aside[aria-label="States"] { position: static; border-radius: 16px; }
+            .header-inner { border-radius: 16px; }
+        }
+        /* .header-inner{
+            background-color: #0a0b0c;
+            opacity: 0.9;
+            backdrop-filter: blur(10px);
+            padding: 10px;
+            margin: 10px;
+            border-radius: 15px;
+        } */
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header role="banner">
+            <div class="header-inner">
+                <div class="brand" aria-label="Site">
+                    <span class="dot" aria-hidden="true"></span>
+                    <h2>India Products Explorer</h2>
+                </div>
+                <nav aria-label="Product categories">
+                    <button class="chip" data-category="all" aria-current="page">All</button>
+                    <button class="chip" data-category="agriculture">Agriculture</button>
+                    <button class="chip" data-category="arts">Arts</button>
+                    <button class="chip" data-category="cosmetics">Cosmetics</button>
+                    <button class="chip" data-category="materials">Materials</button>
+                    <button class="chip" data-category="others">Others</button>
+                </nav>
+            </div>
+        </header>
+
+        <aside aria-label="States">
+            <ul class="state-list">
+                <li><button class="state-btn" data-state="all" aria-current="true">All States</button></li>
+                <li><button class="state-btn" data-state="maharashtra">Maharashtra</button></li>
+                <li><button class="state-btn" data-state="gujarat">Gujarat</button></li>
+                <li><button class="state-btn" data-state="punjab">Punjab</button></li>
+                <li><button class="state-btn" data-state="rajasthan">Rajasthan</button></li>
+                <li><button class="state-btn" data-state="west-bengal">West Bengal</button></li>
+                <li><button class="state-btn" data-state="tamil-nadu">Tamil Nadu</button></li>
+                <li><button class="state-btn" data-state="karnataka">Karnataka</button></li>
+                <li><button class="state-btn" data-state="kerala">Kerala</button></li>
+                <li><button class="state-btn" data-state="uttar-pradesh">Uttar Pradesh</button></li>
+                <li><button class="state-btn" data-state="assam">Assam</button></li>
+                <li><button class="state-btn" data-state="andhra-pradesh">Andhra Pradesh</button></li>
+                <li><button class="state-btn" data-state="telangana">Telangana</button></li>
+            </ul>
+        </aside>
+
+        <main>
+            <section aria-labelledby="results-title" class="toolbar">
+                <h2 id="results-title" style="margin:0;font-size:18px;">Products</h2>
+                <div class="summary" id="summary">Showing all products</div>
+            </section>
+
+            <section class="products" aria-live="polite">
+                <!-- Sample products with state and category tags -->
+                <article class="card" data-state="maharashtra" data-category="agriculture">
+                    <img src="https://imgs.search.brave.com/0rK7K-dsvSvQN5mZrFcEZhm4FNWlh_pR8huImHQ7zsE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/c2h1dHRlcnN0b2Nr/LmNvbS9pbWFnZS1w/aG90by9yaXBlLWFs/cGhvbnNvLW1hbmdv/cy1raW5nLWZydWl0/cy0yNjBudy0yMDYy/NTkzMTkuanBn"
+                        alt="Alphonso mangoes" class="card-img"/>
+                    <h3>Alphonso Mangoes</h3>
+                    <p class="meta">Maharashtra • Agriculture</p>
+                    <div class="tags">
+                        <span class="tag">Fruit</span>
+                        <span class="tag">GI</span>
+                    </div>
+                </article>
+
+                <article class="card" data-state="gujarat" data-category="materials">
+                    <img src="https://imgs.search.brave.com/KuC_nA7XbAqS3lAdkqi1nSpbCbhef_LDb5wAlhi4PXI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5saWNkbi5jb20v/ZG1zL2ltYWdlL0Q0/RDEyQVFHU3FiRDRo/NzBwU1EvYXJ0aWNs/ZS1jb3Zlcl9pbWFn/ZS1zaHJpbmtfNzIw/XzEyODAvMC8xNjk1/MTg3MTI1NDgyP2U9/MjE0NzQ4MzY0NyZ2/PWJldGEmdD1DNGJa/Y3RzYXZUYmRoZkdq/cW9idHJMS0pRX0c4/OWFwRG1zVjdiUDRB/ZFdB" alt="Bandhani textiles" class="card-img"/>
+                    <h3>Bandhani Textiles</h3>
+                    <p class="meta">Gujarat • Materials</p>
+                    <div class="tags">
+                        <span class="tag">Fabric</span>
+                        <span class="tag">Handloom</span>
+                    </div>
+                </article>
+
+                <article class="card" data-state="punjab" data-category="agriculture">
+                    <img src="https://imgs.search.brave.com/fkqKO5-u59L0CFLlQ1qJysYD_srccAt6KFQ0OjkEBJc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTIz/NzE4NjczNC9waG90/by9jbG9zZS11cC1v/Zi1hLXdoZWF0LWVh/ci1pbi1zZWluZS1l/dC1tYXJuZS1mcmFu/Y2UuanBnP3M9NjEy/eDYxMiZ3PTAmaz0y/MCZjPVp3YzRZb2Jr/UmhheXh4QlkzNHhS/eXJMV3VqUm5iN0lu/NldYYXBmUFJEdDg9" alt="Wheat" class="card-img"/>
+                    <h3>Premium Wheat</h3>
+                    <p class="meta">Punjab • Agriculture</p>
+                    <div class="tags">
+                        <span class="tag">Grain</span>
+                    </div>
+                </article>
+
+                <article class="card" data-state="rajasthan" data-category="arts">
+                    <img src="https://imgs.search.brave.com/_9_yiT2DXc4FKLM-Y5VSwK55rrtKIY0emR7h4Hk6ZLc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLmV0/c3lzdGF0aWMuY29t/LzIxODUzNjczL3Iv/aWwvYzhlNmM1LzM5/MTQ3MTEwOTQvaWxf/MzAweDMwMC4zOTE0/NzExMDk0X204bzQu/anBn" alt="Jaipur blue pottery items" class="card-img"/>
+                    <h3>Jaipur Blue Pottery</h3>
+                    <p class="meta">Rajasthan • Arts</p>
+                    <div class="tags">
+                        <span class="tag">Craft</span>
+                        <span class="tag">Ceramic</span>
+                    </div>
+                </article>
+
+                <article class="card" data-state="west-bengal" data-category="materials">
+                    <img src="https://imgs.search.brave.com/LCYoyzkAYII-_1MpOLPjM4-wzVkroDgLWnEEDZmQogk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YW5k/ZXJvbi1pbWFnZXMu/Z3VtbGV0LmlvL2Js/b2dzL25ldy8yMDI0/LzAyL2JlbmdhbC1o/YW5kbG9vbS5qcGc" alt="Jute bags and products" class="card-img"/>
+                    <h3>Kolkata Jute Goods</h3>
+                    <p class="meta">West Bengal • Materials</p>
+                    <div class="tags">
+                        <span class="tag">Eco</span>
+                        <span class="tag">Fiber</span>
+                    </div>
+                </article>
+
+                <article class="card" data-state="tamil-nadu" data-category="arts">
+                    <img src="https://imgs.search.brave.com/UVufQuecimf133JN6HaoemlaOs6DLcVXoFYkleFg3eQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91cy56/b2hvY29tbWVyY2Vj/ZG4uY29tL3Byb2R1/Y3QtaW1hZ2VzLzIw/MjItMDMtMjErLTEt/LmpwZy84ODgxNzEw/MDAwMDgxNjMzNjcv/NjAweDYwMD9zdG9y/ZWZyb250X2RvbWFp/bj13d3cuY2hvbGFp/bXByZXNzaW9ucy5j/b20" alt="Traditional Tanjore painting" class="card-img"/>
+                    <h3>Tanjore Paintings</h3>
+                    <p class="meta">Tamil Nadu • Arts</p>
+                    <div class="tags">
+                        <span class="tag">Gold foil</span>
+                        <span class="tag">Traditional</span>
+                    </div>
+                </article>
+
+                <article class="card" data-state="karnataka" data-category="cosmetics">
+                    <img src="https://imgs.search.brave.com/47hJQE4fvQ3G4yHVdM6hTl1K2OYx1F72RA58zjemRCc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMuamRtYWdpY2Jv/eC5jb20vY29tcC9k/ZWZfY29udGVudF9j/YXRlZ29yeS9zYW5k/YWx3b29kLW9pbC1t/YW51ZmFjdHVyZXJz/LzM2MC1mLTg1NDIz/MTU4Mi00czZrejJ0/M29pOHl4c2U4OG9o/M3BqazFoM3BnZXp6/eS1zYW5kYWx3b29k/LW9pbC1tYW51ZmFj/dHVyZXJzLTEtaXI3/YWwtMjUwLmpwZz93/PTM4NDAmcT03NQ" alt="Sandalwood oil bottle" class="card-img"/>
+                    <h3>Mysore Sandalwood Oil</h3>
+                    <p class="meta">Karnataka • Cosmetics</p>
+                    <div class="tags">
+                        <span class="tag">Fragrance</span>
+                    </div>
+                </article>
+
+                <article class="card" data-state="kerala" data-category="agriculture">
+                    <img src="https://imgs.search.brave.com/rdeMishLWCLhBnpm_Pas_WdWLYIrh58_fxkcOdRSRrM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zb3Mt/Y2hlZnMuY29tL2Nk/bi9zaG9wL3Byb2R1/Y3RzL0lNR180NTMz/X2MwY2MxZTBmLTgy/Y2QtNDI0Ny04Njc0/LWE3NTcwNmI4NjY2/M184MDB4LmpwZz92/PTE2MDYxNTM4Njc" alt="Malabar black peppercorns" class="card-img"/>
+                    <h3>Malabar Black Pepper</h3>
+                    <p class="meta">Kerala • Agriculture</p>
+                    <div class="tags">
+                        <span class="tag">Spice</span>
+                        <span class="tag">GI</span>
+                    </div>
+                </article>
+
+                <article class="card" data-state="uttar-pradesh" data-category="arts">
+                    <img src="https://imgs.search.brave.com/nixut9Zusa8u7oKCda5lz2IpfoicH777vBFFSFVbAGM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9obXJo/YW5kbG9vbXMuY29t/L2Nkbi9zaG9wL2Zp/bGVzL0lNR181NjQ0/LmpwZz92PTE3NTY4/NzM5MzYmd2lkdGg9/MTEwMA" alt="Weaving of Banarasi silk saree" class="card-img"/>
+                    <h3>Banarasi Silk Saree</h3>
+                    <p class="meta">Uttar Pradesh • Arts</p>
+                    <div class="tags">
+                        <span class="tag">Handloom</span>
+                        <span class="tag">Silk</span>
+                    </div>
+                </article>
+
+                <article class="card" data-state="assam" data-category="agriculture">
+                    <img src="https://imgs.search.brave.com/Gjri_Blu1znFef46ornCG8A60zEcNBaN-JjgfBDNzGM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/a2F6aXJhbmdhLW5h/dGlvbmFsLXBhcmsu/Y29tL2Jsb2cvd3At/Y29udGVudC91cGxv/YWRzLzIwMjQvMDIv/TXVzdC1WaXNpdC1Q/b3B1bGFyLVRlYS1H/YXJkZW5zLWluLUFz/c2FtLmpwZw" alt="Assam tea garden" class="card-img"/>
+                    <h3>Assam Tea</h3>
+                    <p class="meta">Assam • Agriculture</p>
+                    <div class="tags">
+                        <span class="tag">Beverage</span>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <footer>
+            <small>Made by : Abhijeet Dash SIC : 23BCSD95</small>
+        </footer>
+    </div>
+
+
+</body>
+
+</html>
